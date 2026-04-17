@@ -26,7 +26,21 @@ Harness gerador para agentes de IA com arquitetura padronizada, componentizável
 - `src/plugins`: interfaces padronizadas para cada componente.
 - `src/providers`: adapters plugáveis (fila, cache, vetores, storage, grafos, eventos e observabilidade).
 - `src/core`: gerador e runtime do harness.
-- `src/cli`: CLI para geração de harness a partir de JSON.
+- `src/presets`: harnesses prontos para diferentes perfis de agentes.
+- `src/agents`: agentes com comportamentos diferentes, cada um usando seu harness dedicado.
+- `src/cli`: CLIs para geração e execução.
+
+## Agents prontos com harnesses diferentes
+
+1. **ResearchAgent**
+   - Harness orientado a pesquisa profunda.
+   - Usa Kafka + Postgres docs + pgvector (3072 dims).
+2. **SupportAgent**
+   - Harness orientado a suporte em tempo quase real.
+   - Usa NATS + MongoDB docs + pgvector (1536 dims).
+3. **AutomationAgent**
+   - Harness orientado a processamento batch/backoffice.
+   - Usa BullMQ + Postgres docs + pgvector (1024 dims).
 
 ## Uso
 
@@ -48,10 +62,16 @@ npm run typecheck
 npm run build
 ```
 
-4. Rode o gerador:
+4. Rode o gerador (manifest único via config):
 
 ```bash
 node dist/cli/create-harness.js ./harness.config.json
+```
+
+5. Rode os agents pré-configurados (cada um com harness próprio):
+
+```bash
+npm run run:agents
 ```
 
 Exemplo de `harness.config.json`:

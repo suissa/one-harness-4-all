@@ -65,10 +65,13 @@ export class HarnessRuntime {
     ]);
   }
 
-  public async executeAction<TPayload extends Record<string, unknown>>(
+  public async executeAction<
+    TActionPayload extends Record<string, unknown>,
+    TEventPayload extends Record<string, unknown>,
+  >(
     actionName: string,
-    payload: TPayload,
-    event: DomainEvent<TPayload>,
+    payload: TActionPayload,
+    event: DomainEvent<TEventPayload>,
   ): Promise<void> {
     await this.eventStore.append(event);
     await this.queue.publish(`agent.actions.${actionName}`, payload);
