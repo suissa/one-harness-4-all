@@ -1,0 +1,46 @@
+{
+  "agentName": "whatsapp-support-agent",
+  "welcomeMessage": "Olá! Eu sou o agente de suporte.",
+  "defaultReply": "Não entendi sua mensagem. Pode reformular, por favor?",
+  "rules": [
+    {
+      "id": "saudacao",
+      "description": "Responde saudações",
+      "when": { "containsAny": ["oi", "olá", "bom dia"] },
+      "action": {
+        "type": "reply",
+        "response": "Olá! Posso ajudar com pedido, suporte técnico ou financeiro."
+      }
+    },
+    {
+      "id": "pedido",
+      "description": "Consulta status de pedido",
+      "when": { "containsAny": ["pedido", "entrega", "rastreio"] },
+      "action": {
+        "type": "function",
+        "functionName": "consultar_pedido",
+        "responseOnSuccess": "Acabei de consultar seu pedido e já tenho novidades ✅"
+      }
+    },
+    {
+      "id": "chamado",
+      "description": "Abre chamado técnico",
+      "when": { "containsAny": ["erro", "bug", "problema"] },
+      "action": {
+        "type": "function",
+        "functionName": "abrir_chamado",
+        "responseOnSuccess": "Seu chamado foi aberto com sucesso 🎫"
+      }
+    },
+    {
+      "id": "humano",
+      "description": "Escala atendimento humano",
+      "when": { "regex": "(atendente|humano|pessoa)" },
+      "action": {
+        "type": "function",
+        "functionName": "escalar_humano",
+        "responseOnSuccess": "Vou te transferir para um atendente humano agora."
+      }
+    }
+  ]
+}

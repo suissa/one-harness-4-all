@@ -1,0 +1,25 @@
+agentName: whatsapp-support-agent-yaml
+welcomeMessage: Olá! Sou seu agente no WhatsApp.
+defaultReply: Não consegui entender, pode detalhar melhor?
+rules:
+  - id: saudacao
+    description: Responde quando cliente cumprimenta
+    when:
+      containsAny: [oi, ola, bom dia, boa tarde]
+    action:
+      type: reply
+      response: Oi! Posso consultar pedido, abrir chamado ou transferir para humano.
+  - id: pedido
+    when:
+      containsAny: [pedido, entrega, rastreio]
+    action:
+      type: function
+      functionName: consultar_pedido
+      responseOnSuccess: Consultei seu pedido e encontrei atualização.
+  - id: chamado
+    when:
+      containsAny: [erro, problema, falha]
+    action:
+      type: function
+      functionName: abrir_chamado
+      responseOnSuccess: Chamado aberto e registrado.

@@ -63,6 +63,37 @@ Além disso, existem helpers de histórico observável:
 - `searchLogs(...)`
 - `searchEventHistory(...)`
 
+
+## Agent completo para WhatsApp (JSON/YAML)
+
+Foi adicionado um agent de WhatsApp orientado a configuração que:
+
+- carrega definição via `.json`, `.yaml` ou `.yml`;
+- avalia regras por `containsAny`, `equals`, `startsWith` ou `regex`;
+- responde texto direto (`type: reply`) ou chama função (`type: function`);
+- registra toda interação com `event sourcing` via `executeAction`;
+- permite fallback para resposta padrão quando nenhuma regra casa.
+
+Arquivos principais:
+
+- `src/agents/whatsapp/config-types.ts`
+- `src/agents/whatsapp/config-loader.ts`
+- `src/agents/whatsapp/function-registry.ts`
+- `src/agents/whatsapp/whatsapp-agent.ts`
+- `src/cli/run-whatsapp-agent.ts`
+
+Exemplos de definição:
+
+- `examples/whatsapp-agent.json`
+- `examples/whatsapp-agent.yaml`
+
+Executar exemplo:
+
+```bash
+npm run build
+node dist/cli/run-whatsapp-agent.js ./examples/whatsapp-agent.json "quero consultar meu pedido"
+```
+
 ## Uso
 
 1. Instale dependências:

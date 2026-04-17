@@ -4,6 +4,7 @@ declare module "node:fs/promises" {
 
 declare module "node:path" {
   export function resolve(...segments: string[]): string;
+  export function extname(path: string): string;
 }
 
 declare const process: {

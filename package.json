@@ -6,7 +6,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "run:agents": "node dist/cli/run-agents.js"
+    "run:agents": "node dist/cli/run-agents.js",
+    "run:whatsapp": "node dist/cli/run-whatsapp-agent.js ./examples/whatsapp-agent.json \"oi, quero ajuda\""
   },
   "devDependencies": {
     "typescript": "^5.6.3"

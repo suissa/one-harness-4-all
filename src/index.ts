@@ -5,3 +5,7 @@ export { ResearchAgent } from "./agents/research-agent.js";
 export { SupportAgent } from "./agents/support-agent.js";
 export { AutomationAgent } from "./agents/automation-agent.js";
 export { researchHarnessConfig, supportHarnessConfig, automationHarnessConfig } from "./presets/harness-presets.js";
+export type { WhatsappAgentDefinition, WhatsappRule } from "./agents/whatsapp/config-types.js";
+export { loadWhatsappAgentDefinition } from "./agents/whatsapp/config-loader.js";
+export { WhatsappAgent } from "./agents/whatsapp/whatsapp-agent.js";
+export { createDefaultWhatsappFunctions, WhatsappFunctionRegistry } from "./agents/whatsapp/function-registry.js";
