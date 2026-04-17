@@ -18,6 +18,13 @@ import { Neo4jGraphProvider } from "../providers/neo4j-graph-provider.js";
 import { PostgresEventStore } from "../providers/postgres-event-store.js";
 import { PostgresLogStore, PostgresMetricsStore } from "../providers/postgres-observability.js";
 
+
+export interface RagSearchResult {
+  readonly vectorMatches: readonly string[];
+  readonly fuzzyDocuments: readonly Record<string, unknown>[];
+  readonly fuzzyGraphNodes: readonly Record<string, unknown>[];
+}
+
 export class HarnessRuntime {
   public readonly queue: QueueProvider;
   public readonly cache: CacheProvider;
@@ -63,6 +70,36 @@ export class HarnessRuntime {
       this.logs.stop(),
       this.metrics.stop(),
     ]);
+  }
+
+  public async searchEventHistory(query: string, limit = 10): Promise<readonly DomainEvent<Record<string, unknown>>[]> {
+    return this.eventStore.searchEventsFuzzy(query, limit);
+  }
+
+  public async searchLogs(query: string, limit = 20): Promise<readonly {
+    level: string;
+    message: string;
+    context?: Record<string, unknown> | undefined;
+  }[]> {
+    return this.logs.searchLogsFuzzy(query, limit);
+  }
+
+  public async ragSearch(
+    collection: string,
+    graphLabel: string,
+    query: string,
+    queryEmbedding: readonly number[],
+    limit = 5,
+  ): Promise<RagSearchResult> {
+    const vectorMatches = await this.vectorDb.similaritySearch(queryEmbedding, limit);
+    const fuzzyDocuments = await this.documentStore.searchDocumentsFuzzy(collection, query, limit);
+    const fuzzyGraphNodes = await this.graphDb.searchNodesFuzzy(graphLabel, query, limit);
+
+    return {
+      vectorMatches,
+      fuzzyDocuments,
+      fuzzyGraphNodes,
+    };
   }
 
   public async executeAction<

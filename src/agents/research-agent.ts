@@ -10,6 +10,18 @@ export class ResearchAgent implements HarnessedAgent {
     const harness = generateHarness(researchHarnessConfig);
     await harness.runtime.start();
 
+    await harness.runtime.documentStore.saveDocument("research_notes", "doc-1", {
+      title: "Panorama de agentes autônomos",
+      content: "Relatório sobre orquestração de agentes de IA em produção.",
+    });
+
+    await harness.runtime.graphDb.upsertNode("topic", "node-1", {
+      name: "agent orchestration",
+      domain: "enterprise ai",
+    });
+
+    await harness.runtime.vectorDb.upsertVector("doc-1", new Array<number>(3072).fill(0.01));
+
     await harness.runtime.executeAction(
       "deep_research",
       {
@@ -27,6 +39,14 @@ export class ResearchAgent implements HarnessedAgent {
           step: "collect_evidence",
         },
       },
+    );
+
+    await harness.runtime.ragSearch(
+      "research_notes",
+      "topic",
+      "orquestracao de agentes",
+      new Array<number>(3072).fill(0.01),
+      3,
     );
 
     await harness.runtime.stop();

@@ -30,6 +30,10 @@ export class SupportAgent implements HarnessedAgent {
       },
     );
 
+
+    await harness.runtime.searchLogs("refund", 5);
+    await harness.runtime.searchEventHistory("approved", 5);
+
     await harness.runtime.stop();
   }
 }

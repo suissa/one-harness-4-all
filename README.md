@@ -42,6 +42,27 @@ Harness gerador para agentes de IA com arquitetura padronizada, componentizável
    - Harness orientado a processamento batch/backoffice.
    - Usa BullMQ + Postgres docs + pgvector (1024 dims).
 
+
+## Buscas e RAG com fuzzy search
+
+Agora os providers possuem buscas semânticas/fuzzy para recuperar dados operacionais:
+
+- `DocumentStoreProvider.searchDocumentsFuzzy(...)`
+- `GraphProvider.searchNodesFuzzy(...)`
+- `LogStoreProvider.searchLogsFuzzy(...)`
+- `EventStoreProvider.searchEventsFuzzy(...)`
+
+No runtime, o método `ragSearch(...)` faz busca híbrida para RAG:
+
+- similaridade vetorial (`pgvector` via `similaritySearch`)
+- busca fuzzy em documentos
+- busca fuzzy em nós de grafo
+
+Além disso, existem helpers de histórico observável:
+
+- `searchLogs(...)`
+- `searchEventHistory(...)`
+
 ## Uso
 
 1. Instale dependências:

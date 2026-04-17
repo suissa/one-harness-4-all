@@ -1,5 +1,6 @@
 import type { GraphProvider } from "../plugins/contracts.js";
 import { InMemoryBase } from "./in-memory-base.js";
+import { fuzzyFilter } from "../core/fuzzy-search.js";
 
 export class Neo4jGraphProvider extends InMemoryBase implements GraphProvider {
   private readonly nodes = new Map<string, Record<string, unknown>>();
@@ -24,5 +25,14 @@ export class Neo4jGraphProvider extends InMemoryBase implements GraphProvider {
   public async upsertEdge(fromId: string, toId: string, relation: string): Promise<void> {
     this.assertStarted();
     this.edges.add(`${fromId}-${relation}-${toId}`);
+  }
+
+  public async searchNodesFuzzy(label: string, query: string, limit: number): Promise<readonly Record<string, unknown>[]> {
+    this.assertStarted();
+    const candidates = [...this.nodes.entries()]
+      .filter(([key]) => key.startsWith(`${label}:`))
+      .map(([, value]) => value);
+
+    return fuzzyFilter(query, candidates, (item) => JSON.stringify(item), 0.35, limit);
   }
 }
